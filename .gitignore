@@ -38,6 +38,8 @@ obj/
 *.out
 *.app
 bin/
+/build/
+/build-mingw/
 
 # debug information files
 *.dwo

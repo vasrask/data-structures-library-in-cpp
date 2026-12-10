@@ -13,26 +13,31 @@ It reads a sequence of commands from `sample_inputs/commands.txt` by default, ex
 
 Modify the command file and its input text files in `sample_inputs/` to change the operations and data.
 
-## Build and run
-On Linux:
+## CMake build
+The data structures are provided by the header-only `data_structures` library target. CMake also builds the command-line application and defines tests for the int, string, and double modes.
+
+From the repository root:
 
 ```bash
-g++ -std=c++11 -Wall -Wextra -pedantic -Iinclude main.cpp src/*.cpp -o data-structures-library
-./data-structures-library
+cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build --output-on-failure -C Release
 ```
 
-The optional arguments select the value type, command file, and output file. With no arguments the program uses `int`, `sample_inputs/commands.txt`, and `output.txt`. From the repository root, the default int command set runs with `./data-structures-library`. To run the other types:
+Run the application from the repository root so its sample command and input files are available:
 
 ```bash
-./data-structures-library string sample_inputs/commands_string.txt output-string.txt
-./data-structures-library double sample_inputs/commands_double.txt output-double.txt
+./build/data_structures_app
+./build/data_structures_app string sample_inputs/commands_string.txt output-string.txt
+./build/data_structures_app double sample_inputs/commands_double.txt output-double.txt
 ```
 
-On Windows:
+On Windows with MinGW, use a fresh build directory and select its generator explicitly:
 
 ```powershell
-g++ -std=c++11 -Wall -Wextra -pedantic -Iinclude main.cpp src\*.cpp -o data-structures-library.exe
-.\data-structures-library.exe
+cmake -G "MinGW Makefiles" -S . -B build-mingw
+cmake --build build-mingw --config Release
+ctest --test-dir build-mingw --output-on-failure -C Release
 ```
 
 ## Generic types
