@@ -150,6 +150,10 @@ public:
     void insert(const T& key) { insert(root, key); }
 
     void buildTree(const T* elements, int count) {
+        if (count < 0) {
+            throw std::invalid_argument("AVL tree size cannot be negative");
+        }
+        root.reset();
         for (int i = 0; i < count; ++i) {
             insert(elements[i]);
         }

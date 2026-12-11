@@ -16,6 +16,10 @@ add_executable(data_structures_app main.cpp)
 target_link_libraries(data_structures_app PRIVATE data_structures)
 
 if(BUILD_TESTING)
+    add_executable(correctness_tests tests/unit_tests.cpp)
+    target_link_libraries(correctness_tests PRIVATE data_structures)
+    add_test(NAME correctness_tests COMMAND $<TARGET_FILE:correctness_tests>)
+
     add_test(
         NAME cli_int
         COMMAND $<TARGET_FILE:data_structures_app>

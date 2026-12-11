@@ -35,6 +35,12 @@ public:
     }
 
     void buildTable(const Key* elements, int count) {
+        if (count < 0) {
+            throw std::invalid_argument("Hash table build size cannot be negative");
+        }
+        for (auto& bucket : table) {
+            bucket.clear();
+        }
         for (int i = 0; i < count; ++i) {
             insert(elements[i]);
         }

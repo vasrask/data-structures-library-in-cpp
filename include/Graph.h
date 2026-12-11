@@ -111,6 +111,14 @@ public:
         : vertices(vertexCount < 0 ? 0 : vertexCount), adjList(vertices) {}
 
     void addEdge(int first, int second, const Weight& weight) {
+        if (first < 0 || first >= vertices || second < 0 || second >= vertices) {
+            throw std::out_of_range("Graph vertex is out of range");
+        }
+        for (const auto& edge : adjList[first]) {
+            if (edge.first == second) {
+                return;
+            }
+        }
         adjList[first].emplace_back(second, weight);
         adjList[second].emplace_back(first, weight);
     }
